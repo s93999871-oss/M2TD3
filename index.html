@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест-драйв 3 — когда шаблон буксует</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,700;0,800&display=swap" rel="stylesheet">
+
+<style>
+[hidden]{ display:none !important; }
+
+:root{
+  --card:#F6F6F6;
+  --ink:#1A0A0F;
+  --muted:#808080;
+  --line:#B0B0B0;
+  --accent:#E30613;
+  --accent-dark:#C00510;
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; background:#FFFFFF; }
+body{
+  font-family:"Montserrat",system-ui,sans-serif;
+  font-size:16px; line-height:1.5; color:var(--ink);
+  padding:24px;
+}
+.wrap{ max-width:860px; margin:0 auto; }
+
+/* шапка */
+.td__head{
+  display:flex; justify-content:space-between; align-items:baseline;
+  gap:12px; flex-wrap:wrap; margin:0 0 12px;
+}
+.td__overline{
+  margin:0; font-weight:800; font-size:13px;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+}
+.rdot{
+  display:inline-block; width:6px; height:6px; border-radius:50%;
+  background:var(--accent); margin-left:8px; vertical-align:middle;
+}
+.td__time{ font-size:13px; color:var(--muted); }
+
+.td__title{
+  font-weight:800; font-size:clamp(20px,3vw,26px);
+  line-height:1.35; margin:0 0 10px;
+}
+.td__lead{ margin:0 0 24px; max-width:72ch; }
+
+/* ============ шаги задания ============ */
+.td__steps{
+  background:var(--card); border-radius:16px;
+  padding:clamp(18px,3.5vw,28px) clamp(18px,3.5vw,32px);
+  list-style:none; margin:0;
+}
+.td__step{
+  display:grid; grid-template-columns:auto 1fr;
+  gap:14px; align-items:start; padding:14px 6px;
+}
+.td__step + .td__step{ border-top:1px solid var(--line); }
+.td__step-num{
+  font-weight:800; font-size:13px; letter-spacing:.08em;
+  color:var(--muted); padding-top:3px; white-space:nowrap;
+}
+.td__step-text{ margin:0; max-width:66ch; }
+
+/* ============ запасная задача с готовым промптом ============ */
+.td__alt{ margin:24px 0 12px; font-size:13px; color:var(--muted); }
+.td__letter{
+  background:#FFFFFF; border:1px solid var(--line); border-radius:16px;
+  padding:clamp(18px,3.5vw,28px) clamp(18px,3.5vw,32px);
+}
+.td__letter-head{
+  display:flex; justify-content:space-between; align-items:baseline;
+  gap:12px; margin:0 0 12px;
+}
+.td__letter-label{
+  margin:0; font-weight:800; font-size:13px;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+}
+.td__copy{
+  flex:none; background:none; border:0; cursor:pointer; padding:2px 0;
+  font:700 13px "Montserrat",system-ui,sans-serif; color:var(--accent);
+  transition:color .2s; white-space:nowrap;
+}
+.td__copy:hover{ color:var(--accent-dark); }
+.td__copy.is-done{ color:var(--muted); }
+.td__copy:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+
+/* ситуация — серым курсивом */
+.td__letter-text{
+  margin:0; font-style:italic; font-weight:500; color:var(--muted);
+}
+/* сам промпт — в рамке, его копируем */
+.td__pbox{
+  margin:14px 0 0; background:#FFFFFF; border:1px solid var(--line);
+  border-radius:12px; padding:14px 16px;
+}
+.td__pbox p{ margin:0; }
+
+/* ============ отметка: кнопка → штамп ============ */
+.td__mark{ margin-top:28px; }
+.td__btn{
+  font:700 16px "Montserrat",system-ui,sans-serif;
+  padding:15px 32px; border:0; border-radius:12px; cursor:pointer;
+  background:var(--accent); color:#FFFFFF;
+  transition:background .24s;
+}
+.td__btn:hover{ background:var(--accent-dark); }
+.td__btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+.td__stamp{
+  display:inline-block;
+  padding:12px 28px;
+  border:2px solid var(--accent); border-radius:10px;
+  color:var(--accent);
+  font-weight:800; font-size:20px;
+  letter-spacing:.18em; text-transform:uppercase;
+  transform:rotate(-4deg);
+  animation:stampIn .3s cubic-bezier(.2,1.4,.4,1) both;
+}
+@keyframes stampIn{
+  from{ opacity:0; transform:rotate(-4deg) scale(1.6); }
+  to  { opacity:1; transform:rotate(-4deg) scale(1); }
+}
+
+@media (max-width:560px){ body{ padding:16px; } }
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="td__head">
+    <p class="td__overline">Тест-драйв<span class="rdot" aria-hidden="true"></span></p>
+    <span class="td__time">≈ 7 минут</span>
+  </div>
+
+  <h2 class="td__title">Когда шаблон буксует</h2>
+  <p class="td__lead">Вспомни задачу, где привычный шаблон буксует: пост, письмо, инструкция —
+    и прогони её через три шага.</p>
+
+  <ol class="td__steps">
+    <li class="td__step">
+      <span class="td__step-num">01<span class="rdot" aria-hidden="true"></span></span>
+      <p class="td__step-text">Опиши ситуацию и направь промпт в нейросеть: пусть предложит 3–5 идей,
+        как это можно реализовать.</p>
+    </li>
+    <li class="td__step">
+      <span class="td__step-num">02<span class="rdot" aria-hidden="true"></span></span>
+      <p class="td__step-text">Выбери ту идею, которая решает задачу.</p>
+    </li>
+    <li class="td__step">
+      <span class="td__step-num">03<span class="rdot" aria-hidden="true"></span></span>
+      <p class="td__step-text">Направь промпт развернуть её в готовый текст.</p>
+    </li>
+  </ol>
+
+  <p class="td__alt">Если своя задача сразу не вспомнилась — возьми эту:</p>
+
+  <div class="td__letter">
+    <div class="td__letter-head">
+      <p class="td__letter-label">Готовый промпт<span class="rdot" aria-hidden="true"></span></p>
+      <button class="td__copy" id="copyBtn" type="button">Скопировать</button>
+    </div>
+    <p class="td__letter-text">Нужно напомнить коллегам сдать данные для месячного отчёта до пятницы.
+      Обычно такое письмо пишут одинаково — и его игнорируют.</p>
+    <div class="td__pbox">
+      <p id="promptText">«Мне нужно напомнить коллегам сдать данные для месячного отчёта до пятницы.
+        Обычно я пишу „коллеги, прошу…“ — и письмо игнорируют. Предложи 3–5 идей, как можно
+        реализовать это напоминание по-другому: с разными началами, разной структурой,
+        разными акцентами»</p>
+    </div>
+  </div>
+
+  <!-- штамп появится только после клика -->
+  <div class="td__mark">
+    <button class="td__btn" id="doneBtn" type="button">Я попробовал(а)</button>
+    <span class="td__stamp" id="stamp" role="status" hidden>Сделано</span>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var copyBtn = document.getElementById('copyBtn');
+  var doneBtn = document.getElementById('doneBtn');
+  var stamp   = document.getElementById('stamp');
+  var prompt  = document.getElementById('promptText');
+
+  /* ---- копирование промпта (с фолбэком для iframe) ---- */
+  function copyDone(ok){
+    copyBtn.textContent = ok ? 'Скопировано ✓' : 'Не скопировалось';
+    copyBtn.classList.toggle('is-done', ok);
+    setTimeout(function(){
+      copyBtn.textContent = 'Скопировать';
+      copyBtn.classList.remove('is-done');
+    }, 1600);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    copyDone(ok);
+  }
+  copyBtn.addEventListener('click', function(){
+    var text = prompt.textContent.trim();
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text)
+        .then(function(){ copyDone(true); }, function(){ fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  /* ---- штамп только после клика ---- */
+  doneBtn.addEventListener('click', function(){
+    doneBtn.hidden = true;
+    stamp.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
